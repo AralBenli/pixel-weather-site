@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Pixel Weather</title>
+<meta name="description" content="Cozy pixel-art weather with lofi widgets. Get Pixel Weather on the App Store or Google Play.">
+<meta property="og:title" content="Pixel Weather: Retro Forecast">
+<meta property="og:description" content="Cozy pixel-art weather with lofi widgets.">
+<meta property="og:image" content="https://aralbenli.github.io/pixel-weather-site/icon.png">
+<meta property="og:url" content="https://aralbenli.github.io/pixel-weather-site/get.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<script>
+/* The share card's link: whoever opens it goes to the store of their own phone, whatever phone sent it.
+   Android to Google Play, iPhone and iPad to the App Store; anything else sees both buttons below.
+   No cookies, no analytics: the page only reads the browser's user agent, here, to pick the store. */
+(function () {
+  var play = "https://play.google.com/store/apps/details?id=com.aral.pixelartweather";
+  var appStore = "https://apps.apple.com/app/id6822856016";
+  try {
+    var ua = navigator.userAgent || "";
+    // iPadOS reports itself as a Mac; a Mac has no touch screen
+    var ipad = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+    if (/Android/i.test(ua)) location.replace(play);
+    else if (/iPhone|iPad|iPod/.test(ua) || ipad) location.replace(appStore);
+  } catch (e) {}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.stores a{flex:1 1 180px;display:block;text-align:center;padding:14px 16px;min-height:48px;box-sizing:border-box;
+  font-family:"Press Start 2P",monospace;font-size:12px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<main>
+<header class="hero">
+<img src="icon.png" alt="" width="72" height="72" class="logo">
+<div>
+<p class="app">PIXEL WEATHER</p>
+<h1>Get the app</h1>
+</div>
+</header>
+<section class="card">
+<p class="lead">Cozy pixel-art weather with lofi widgets, Pixi and city postcards.</p>
+<div class="stores">
+<a class="button" href="https://apps.apple.com/app/id6822856016">App Store</a>
+<a class="button" href="https://play.google.com/store/apps/details?id=com.aral.pixelartweather">Google Play</a>
+</div>
+</section>
+</main>
+</body>
+</html>
